@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Razorpay Payment Demo</title>
+  <!-- Razorpay Checkout Script - Required for opening payment modal -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header Section -->
+    <header class="header">
+      <h1>💳 Razorpay Payment Gateway</h1>
+      <p class="subtitle">Secure Payment Demo (Test Mode)</p>
+    </header>
+
+    <!-- Payment Form -->
+    <main class="payment-section">
+      <div class="card">
+        <h2>Make a Payment</h2>
+        <p class="info-text">Enter the amount you'd like to pay. Use Razorpay test cards for testing.</p>
+        
+        <form id="payment-form">
+          <div class="form-group">
+            <label for="amount">Amount (₹)</label>
+            <div class="input-wrapper">
+              <span class="currency-symbol">₹</span>
+              <input 
+                type="number" 
+                id="amount" 
+                name="amount" 
+                placeholder="Enter amount" 
+                min="1" 
+                step="0.01"
+                required
+                aria-label="Payment amount in INR"
+              >
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input 
+              type="text" 
+              id="name" 
+              name="name" 
+              placeholder="Enter your name"
+              required
+              aria-label="Full name"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="Enter your email"
+              required
+              aria-label="Email address"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input 
+              type="tel" 
+              id="phone" 
+              name="phone" 
+              placeholder="Enter phone number"
+              pattern="[0-9]{10}"
+              required
+              aria-label="Phone number"
+            >
+          </div>
+
+          <button type="submit" id="pay-btn" class="btn-pay">
+            <span id="btn-text">Pay Now</span>
+            <span id="btn-loader" class="loader hidden"></span>
+          </button>
+        </form>
+
+        <!-- Status Messages -->
+        <div id="status-message" class="status-message hidden" role="alert"></div>
+      </div>
+
+      <!-- Test Cards Info -->
+      <div class="card test-info">
+        <h3>🧪 Test Payment Details</h3>
+        <table class="test-table">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>UPI (Success)</td>
+              <td><code>success@razorpay</code></td>
+            </tr>
+            <tr>
+              <td>UPI (Failure)</td>
+              <td><code>failure@razorpay</code></td>
+            </tr>
+            <tr>
+              <td>Domestic Card</td>
+              <td><code>5267 3181 8797 5449</code></td>
+            </tr>
+            <tr>
+              <td>Card CVV</td>
+              <td><code>123</code></td>
+            </tr>
+            <tr>
+              <td>Card Expiry</td>
+              <td><code>12/35</code></td>
+            </tr>
+            <tr>
+              <td>OTP</td>
+              <td><code>1234</code> or click "Success"</td>
+            </tr>
+            <tr>
+              <td>Netbanking</td>
+              <td>Select any bank → click "Success"</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--text-muted);">
+          ⚠️ Don't use 4111... card — it's international and will be rejected unless enabled on your Razorpay account.
+        </p>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>Built with ❤️ using Node.js, Express & Razorpay SDK</p>
+      <p class="disclaimer">This is a test mode demo. No real payments are processed.</p>
+    </footer>
+  </div>
+
+  <!-- Application JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>

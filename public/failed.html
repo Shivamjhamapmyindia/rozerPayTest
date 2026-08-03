@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Failed</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="result-container">
+    <div class="result-card">
+      <!-- Failure Icon -->
+      <div class="result-icon">❌</div>
+      
+      <h1 style="color: var(--error-color);">Payment Failed</h1>
+      <p>Unfortunately, your payment could not be processed.</p>
+      
+      <!-- Error Details (populated by JavaScript) -->
+      <div id="error-details">
+        <p><strong>Reason:</strong></p>
+        <div class="payment-id" id="error-reason">Unknown error</div>
+      </div>
+
+      <p style="margin-top: 1rem; color: var(--text-muted);">
+        Please try again or use a different payment method.
+      </p>
+
+      <!-- Retry Button -->
+      <a href="/" class="btn-retry">Try Again</a>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Extract error details from URL parameters
+     * and display them on the failed page.
+     */
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const reason = urlParams.get('reason');
+      const code = urlParams.get('code');
+
+      // Map error codes/reasons to user-friendly messages
+      const reasonMap = {
+        'verification_failed': 'Payment signature verification failed. This may indicate a security issue.',
+        'payment_failed': 'The payment was declined by your bank or payment provider.',
+        'network_error': 'A network error occurred during payment processing.',
+      };
+
+      const errorElement = document.getElementById('error-reason');
+      
+      if (reason && reasonMap[reason]) {
+        errorElement.textContent = reasonMap[reason];
+      } else if (reason) {
+        errorElement.textContent = reason.replace(/_/g, ' ');
+      } else {
+        errorElement.textContent = 'An unexpected error occurred during payment.';
+      }
+
+      // Show error code if available
+      if (code) {
+        const codeElement = document.createElement('p');
+        codeElement.style.fontSize = '0.8rem';
+        codeElement.style.color = 'var(--text-muted)';
+        codeElement.style.marginTop = '0.5rem';
+        codeElement.textContent = `Error Code: ${code}`;
+        document.getElementById('error-details').appendChild(codeElement);
+      }
+    })();
+  </script>
+</body>
+</html>

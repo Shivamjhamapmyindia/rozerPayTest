@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="result-container">
+    <div class="result-card">
+      <!-- Success Icon -->
+      <div class="result-icon">✅</div>
+      
+      <h1 style="color: var(--success-color);">Payment Successful!</h1>
+      <p>Your payment has been processed and verified successfully.</p>
+      
+      <!-- Payment Details (populated by JavaScript) -->
+      <div id="payment-details">
+        <p><strong>Payment ID:</strong></p>
+        <div class="payment-id" id="payment-id">Loading...</div>
+        <p><strong>Order ID:</strong></p>
+        <div class="payment-id" id="order-id">Loading...</div>
+      </div>
+
+      <p style="margin-top: 1rem; color: var(--success-color); font-weight: 600;">
+        Thank you for your payment! 🎉
+      </p>
+
+      <!-- Back to Home Button -->
+      <a href="/" class="btn-home">Make Another Payment</a>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Extract payment details from URL parameters
+     * and display them on the success page.
+     */
+    (function () {
+      const urlParams = new URLSearchParams(window.location.search);
+      const paymentId = urlParams.get('payment_id');
+      const orderId = urlParams.get('order_id');
+
+      if (paymentId) {
+        document.getElementById('payment-id').textContent = paymentId;
+      } else {
+        document.getElementById('payment-id').textContent = 'N/A';
+      }
+
+      if (orderId) {
+        document.getElementById('order-id').textContent = orderId;
+      } else {
+        document.getElementById('order-id').textContent = 'N/A';
+      }
+    })();
+  </script>
+</body>
+</html>
